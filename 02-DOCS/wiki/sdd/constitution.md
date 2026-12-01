@@ -11,7 +11,7 @@ ratified: 2026-12-01
 
 # padel-proactive — Constitution
 
-> **Ratified v1.0.0 on 2026-12-01.** Two rules are not yet enforced by any gate: the automatic quality gate (Q4), the secret scan (S2), and the accessibility lint (A2). The size budget (P2) is checked by hand.
+> **Ratified v1.0.0 on 2026-12-01.** The automatic quality gate (Q4) and the secret scan (S2) are active in the working copies but not yet committed. The accessibility lint (A2) is not installed. The size budget (P2) is checked by hand.
 
 ## Known facts (from onboarding)
 
@@ -34,7 +34,7 @@ ratified: 2026-12-01
 - **Q2.** Backend and worker commits must pass `npm test` in the module.
 - **Q3.** Frontend commits must pass `npm run build` (runs `tsc -b` and `vite build`). The frontend has no test suite yet.
 - **Q4.** Q1–Q3 run **automatically** on every commit, through a git hook. Nothing relies on someone remembering to run them.
-  *Status: not yet enforced.* `core.hooksPath` is unset, and no hook runs lint or tests today.
+  *Status: active in the working copy of each module, not yet committed.* Backend runs lint and unit tests (the server-dependent `api-sections-16-17-18` test stays out). Worker runs its tests. Frontend lints only the staged `.ts`/`.tsx` files, so legacy errors block only the files you touch.
 
 ## 3. Conventions
 
@@ -51,7 +51,7 @@ ratified: 2026-12-01
 
 - **S1.** No secret is ever committed. Environment files (`.env*`), keys (`*.pem`, `*.key`) and SSH keys are gitignored in the root repo, and each module must ignore its own.
 - **S2.** A secret scan (gitleaks) runs on staged changes. The script exists in `.githooks/pre-commit`.
-  *Status: not yet enforced*, for the same reason as Q4.
+  *Status: active in the root repo and in each module's working copy, not yet committed in the modules.* The root `core.hooksPath` was unset until this step. The modules already pointed at `.githooks`, and their gitleaks hook is versioned.
 
 ## 6. UX / accessibility floor
 
