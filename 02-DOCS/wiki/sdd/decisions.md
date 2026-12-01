@@ -48,3 +48,10 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 - **Decision:** code goes straight to `main` in the root and the three modules, as chosen at onboarding.
 - **Why:** the owner's choice. The automatic gate (Q1–Q4) is what protects `main` instead of a pull-request review.
 - **Note:** the modules' history contains pull-request merges (`#78`, `#90`). The choice applies from now on.
+
+## 2026-12-01 — Team name is derived from the resolved players
+
+- **Options:** (1) the frontend keeps sending `name` built from the typed names; (2) the server derives `name` from the resolved players on create, and on update when a player field changes; (3) the server ignores `name` and always derives it.
+- **Decision:** option 2. The frontend no longer sends `name`. The server builds `"<player1Name> / <player2Name>"` after the resolver runs. Status-only edits keep the stored name.
+- **Why:** the typed names were overwritten by the linked clients, so the stored name could disagree with the players shown. Deriving it on the server keeps one rule for every caller.
+- **Known debt:** teams saved before this change keep their typed name. They are not migrated.
