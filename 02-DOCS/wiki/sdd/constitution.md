@@ -11,7 +11,7 @@ ratified: 2026-12-01
 
 # padel-proactive — Constitution
 
-> **Ratified v1.0.0 on 2026-12-01.** The automatic quality gate (Q4) is committed on `main` in the backend (`b9af320`) and the frontend (`805a899`). It is not committed in the worker, which is still on `fix/digest-date-label` (B3). The secret scan (S2) runs in the root and the three modules. The accessibility lint (A2) is not installed. The size budget (P2) is checked by hand.
+> **Ratified v1.0.0 on 2026-12-01.** The automatic quality gate (Q4) is committed on `main` in the backend (`b9af320`), the frontend (`805a899`) and the worker (`439b326`). The secret scan (S2) runs in the root and the three modules. The accessibility lint (A2) is active in the frontend (`d12146e`), with 15 open findings. The size budget (P2) is checked by hand. Decisions are in `02-DOCS/wiki/sdd/decisions.md`.
 
 ## Known facts (from onboarding)
 
@@ -45,7 +45,7 @@ ratified: 2026-12-01
 
 - **B1.** Work goes straight to `main` in every repo: the root and the three modules. The choice is recorded in `02-DOCS/wiki/sdd/decisions.md`.
 - **B2.** A commit reaches `main` only after Q1–Q4 pass.
-- **B3.** Open item: `padel-proactive-whatsapp-worker` is on branch `fix/digest-date-label` with two unmerged commits. The human decides whether to merge or drop them before B1 applies there.
+- **B3.** Decided: `padel-proactive-whatsapp-worker`'s branch `fix/digest-date-label` keeps its 3 unmerged commits, untouched. The worker gate is on `main`. See `decisions.md`.
 
 ## 5. Security & privacy floor
 
@@ -59,7 +59,7 @@ ratified: 2026-12-01
 - **A2.** `eslint-plugin-jsx-a11y` runs as part of the lint gate (Q1). A violation blocks the commit. Examples: an `<img>` without `alt`, a button or link without an accessible name, a non-interactive element with an event handler.
 - **A3.** Every interactive control works with the keyboard alone, and shows a visible focus indicator.
 - **A4.** Text and essential UI meet the WCAG contrast minimums (4.5:1 for body text, 3:1 for large text and UI components).
-  *Status: A2 is not yet enforced. The plugin is not installed. A1, A3 and A4 are verified by review until then.*
+  *Status: A2 is enforced on the frontend's staged files since `d12146e`, with 15 existing findings in 7 files as open debt. A1, A3 and A4 are verified by review.*
 
 ## 7. Performance budgets
 
