@@ -56,7 +56,11 @@ version: draft
 
 ## 6. UX / accessibility floor
 
-_Open — not defined yet. The owner must decide the minimum bar._
+- **A1.** The frontend meets WCAG 2.2 Level AA for every screen it ships.
+- **A2.** `eslint-plugin-jsx-a11y` runs as part of the lint gate (Q1). A violation blocks the commit. Examples: an `<img>` without `alt`, a button or link without an accessible name, a non-interactive element with an event handler.
+- **A3.** Every interactive control works with the keyboard alone, and shows a visible focus indicator.
+- **A4.** Text and essential UI meet the WCAG contrast minimums (4.5:1 for body text, 3:1 for large text and UI components).
+  *Status: A2 is not yet enforced. The plugin is not installed. A1, A3 and A4 are verified by review until then.*
 
 ## 7. Performance budgets
 
