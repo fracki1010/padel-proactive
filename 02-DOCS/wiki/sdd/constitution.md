@@ -1,9 +1,9 @@
 ---
 type: constitution
 title: padel-proactive — Constitution
-description: Draft written by rsc onboard from the accepted plan; not ratified.
+description: Draft completed from the onboarding interview; pending explicit ratification.
 tags: [sdd, constitution]
-timestamp: 2026-12-01T11:17:20Z
+timestamp: 2026-12-01T12:00:00Z
 topic: sdd
 status: draft
 version: draft
@@ -11,55 +11,79 @@ version: draft
 
 # padel-proactive — Constitution
 
-> **borrador — complétalo con la fase `constitution` antes del primer SDD.**
-> Draft: complete it with the `constitution` phase before the first SDD feature. It holds only what
-> onboarding knew; it ratifies no principle. Ratifying it removes `status: draft` and starts at v1.0.0.
+> **Draft, not ratified.** Sections 1–5 and the Definition of Done are proposed from the interview.
+> Sections 6–7 are still open. Ratifying removes `status: draft` and starts at v1.0.0.
 
 ## Known facts (from onboarding)
 
 - Goal: Ship new features faster
 - Project kind: software · software scope: complex
-- How code changes land: straight on the default branch (`--workflow main`).
-- Stack evidence: Detected at install: node, react (from package.json). Not ratified yet.
+- Assistant: Claude Code
+- Technical level: technical
+- Repo layout: a root repo plus three module repos, each with its own git history:
+  `padel-proactive-backend`, `padel-proactive-frontend`, `padel-proactive-whatsapp-worker`.
 
 ## 1. Stack canon
 
-Detected at install: node, react (from package.json). Not ratified yet.
+- Frontend: React, Vite, TypeScript, ESLint (`padel-proactive-frontend`).
+- Backend: Node.js, ESLint, `node --test` (`padel-proactive-backend`).
+- WhatsApp worker: Node.js, `node --test` (`padel-proactive-whatsapp-worker`).
 
 ## 2. Quality bar
 
-_Pending — to be completed in the `constitution` phase._
+- **Q1.** A commit to a module must pass that module's lint before it lands: `npm run lint` in the module.
+- **Q2.** Backend and worker commits must pass `npm test` in the module.
+- **Q3.** Frontend commits must pass `npm run build` (runs `tsc -b` and `vite build`). The frontend has no test suite yet.
+- **Q4.** Q1–Q3 run **automatically** on every commit, through a git hook. Nothing relies on someone remembering to run them.
+  *Status: not yet enforced.* `core.hooksPath` is unset, and no hook runs lint or tests today.
 
 ## 3. Conventions
 
-_Pending — to be completed in the `constitution` phase._
+- **C1.** Commit messages follow Conventional Commits: `type(scope): subject`. The history already uses this form.
+- **C2.** Commits and pull requests carry no AI attribution lines (fixed principle, see §5 and the fixed principles below).
 
 ## 4. Branching & shipping
 
-Chosen at install: straight on the default branch. _Pending — to be completed in the `constitution` phase._
+- **B1.** Work goes straight to `main` in every repo: the root and the three modules. The choice is recorded in `02-DOCS/wiki/sdd/decisions.md`.
+- **B2.** A commit reaches `main` only after Q1–Q4 pass.
+- **B3.** Open item: `padel-proactive-whatsapp-worker` is on branch `fix/digest-date-label` with two unmerged commits. The human decides whether to merge or drop them before B1 applies there.
 
 ## 5. Security & privacy floor
 
-_Pending — to be completed in the `constitution` phase._
+- **S1.** No secret is ever committed. Environment files (`.env*`), keys (`*.pem`, `*.key`) and SSH keys are gitignored in the root repo, and each module must ignore its own.
+- **S2.** A secret scan (gitleaks) runs on staged changes. The script exists in `.githooks/pre-commit`.
+  *Status: not yet enforced*, for the same reason as Q4.
 
-## 6. UX / accessibility floor (if there is a UI)
+## 6. UX / accessibility floor
 
-_Pending — to be completed in the `constitution` phase._
+_Open — not defined yet. The owner must decide the minimum bar._
 
-## 7. Performance budgets (where they matter)
+## 7. Performance budgets
 
-_Pending — to be completed in the `constitution` phase._
+_Open — not defined yet. Only define a budget where it matters, with a named metric._
 
 ## 8. Knowledge & decisions
 
-_Pending — to be completed in the `constitution` phase._
+- **K1.** Significant decisions are appended to `02-DOCS/wiki/sdd/decisions.md` with date, options considered and the reason.
+- **K2.** Knowledge sync is on: changes under `01-TOOLS/`, `02-DOCS/wiki/` and `02-DOCS/attachments/` travel to teammates through the `rsc/knowledge` branch.
+
+## Fixed principles
+
+- **F1.** Git authorship belongs to the human. No `Co-Authored-By` for an AI and no "generated with" footer.
+- **F2.** Every significant decision is logged (see K1).
 
 ## Definition of Done (the merge bar `verify` runs against)
 
-_Pending — to be completed in the `constitution` phase._
+A change is done when all of these hold:
+
+1. The module's lint passes (Q1), and its tests or build pass (Q2 or Q3).
+2. The secret scan is clean (S2).
+3. The commit message is Conventional Commits (C1) and has no AI attribution (F1).
+4. Any significant decision is logged (K1).
 
 ## Amendment log (append-only)
 
 | Date | Version | Change | Why |
 |------|---------|--------|-----|
 | 2026-12-01 | draft | Draft generated by `rsc onboard`. | The SDD floor needs a constitution; ratification is the `constitution` phase's. |
+| 2026-12-01 | draft | Sections 1–5, Definition of Done and fixed principles filled from the interview. Sections 6–7 left open. | Completes the interview; ratification still pending. |
