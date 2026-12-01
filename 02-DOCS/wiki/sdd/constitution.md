@@ -11,7 +11,7 @@ ratified: 2026-12-01
 
 # padel-proactive — Constitution
 
-> **Ratified v1.0.0 on 2026-12-01.** The automatic quality gate (Q4) and the secret scan (S2) are active in the working copies but not yet committed. The accessibility lint (A2) is not installed. The size budget (P2) is checked by hand.
+> **Ratified v1.0.0 on 2026-12-01.** The automatic quality gate (Q4) is committed on `main` in the backend (`b9af320`) and the frontend (`805a899`). It is not committed in the worker, which is still on `fix/digest-date-label` (B3). The secret scan (S2) runs in the root and the three modules. The accessibility lint (A2) is not installed. The size budget (P2) is checked by hand.
 
 ## Known facts (from onboarding)
 
