@@ -21,6 +21,28 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 - **Decision:** option 3. The worker gate is committed on `main` (`439b326`). The branch keeps its 3 unmerged commits, untouched.
 - **Why:** those commits add features (for example, forwarding media for receipt verification). Merging or deleting them would change `main` without review.
 
+## 2026-12-01 — Tournament players: rules run on the server (spec R1–R3)
+
+- **Options:** (1) the server resolves players on create and update; (2) the frontend resolves them and the server trusts the payload.
+- **Decision:** option 1. The rules live in `src/services/tournamentPlayers.js`, a pure module with injected lookups, wired into `createTeam` and `updateTeam`.
+- **Why:** every screen that saves a team gets the same behavior, and the client stays the source of truth.
+
+## 2026-12-01 — Unlinking a player also clears the phone
+
+- **Options:** (1) unlink clears only the client id; (2) unlink clears the id and the phone.
+- **Decision:** option 2.
+- **Why:** with option 1, the phone rule (R2) would relink the same client on the next save. The server rule is not changed: a link sent with a phone that matches a client still relinks.
+
+## 2026-12-01 — Phone matching uses the same normalizer as client login
+
+- **Decision:** `phoneCandidates` on the typed number, matched with `$in` on the club's clients. QA users never match.
+- **Known limit:** the shared normalizer does not strip the `0` or `15` trunk prefix, so `011 5555-1234` does not match a client stored as `541155551234`. Fixing it changes login and bookings, so it is a separate change.
+
+## 2026-12-01 — Frontend picker reuses the fixed-bookings drawer
+
+- **Decision:** `TeamList` imports `ClientPickerDrawer` from `features/fixed-bookings`.
+- **Why:** it already does server search with infinite scroll. The cost is a cross-feature import. Moving it to `components/` is a later refactor.
+
 ## 2026-12-01 — Direct-to-main workflow (constitution B1)
 
 - **Decision:** code goes straight to `main` in the root and the three modules, as chosen at onboarding.

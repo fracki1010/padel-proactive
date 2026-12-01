@@ -45,6 +45,10 @@ Tournament teams should reference the club's real clients, so names and phones s
 - Payment of the registration fee (phase 4).
 - Migrating existing unlinked teams to clients (decided: no).
 
+## Known limits
+
+- The shared phone normalizer does not strip the trunk prefix `0` or `15`. A number typed as `011 5555-1234` is not matched to a client stored as `541155551234`. Fixing it belongs to the shared normalizer, which login and bookings also use, so it is a separate change.
+
 ## Open items
 
-- None blocking. The search result limit (criterion 8) is a number to set in planning.
+- None blocking.
