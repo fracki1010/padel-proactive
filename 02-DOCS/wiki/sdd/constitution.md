@@ -64,7 +64,10 @@ version: draft
 
 ## 7. Performance budgets
 
-_Open — not defined yet. Only define a budget where it matters, with a named metric._
+- **P1.** Baseline, measured on the frontend build dated 2026-11-05: the entry chunk `index-DF6xAVsz.js` is 1,562,017 bytes raw and 433,701 bytes gzip. It is the only JS chunk `index.html` loads, so the whole app ships in one file. Re-measure on the next build and update this line.
+- **P2.** The initial JavaScript, measured gzip, must not grow past the baseline in P1. Any increase is recorded in the amendment log with the reason.
+- **P3.** Screens that most users do not open on load (for example administration and configuration) are loaded on demand with `React.lazy`. The frontend has no `React.lazy` today.
+  *Status: not yet enforced. The size is measured by hand until a gate checks it.*
 
 ## 8. Knowledge & decisions
 
