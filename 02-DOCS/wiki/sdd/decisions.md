@@ -55,3 +55,28 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 - **Decision:** option 2. The frontend no longer sends `name`. The server builds `"<player1Name> / <player2Name>"` after the resolver runs. Status-only edits keep the stored name.
 - **Why:** the typed names were overwritten by the linked clients, so the stored name could disagree with the players shown. Deriving it on the server keeps one rule for every caller.
 - **Known debt:** teams saved before this change keep their typed name. They are not migrated.
+
+## 2026-12-01 — Zone matches live in their own collection (programacion automatica)
+
+- **Options:** (1) store zone matches in the bracket collection with a zone round; (2) a new collection for zone matches; (3) change the bracket's unique index.
+- **Decision:** option 2. `TournamentZoneMatch` is a new collection. The bracket collection gets only additive fields (`startTime`, `endTime`, `scheduleStatus`).
+- **Why:** the bracket collection has a unique index on (category, round, position). Changing it on production data needs a migration, which is tier 2.
+
+## 2026-12-01 — Game difference is optional in the zone tie-break (programacion automatica)
+
+- **Decision:** game scores are optional. Without them, a tie on wins and sets is flagged for a manual draw, and the playoff is refused while the tie stands.
+- **Why:** results stored so far only carry sets.
+- **Known gap:** there is no screen yet to record a manual draw. An unresolved tie blocks the playoff.
+
+## 2026-12-01 — A pair belongs to a client by normalized phone (programacion automatica)
+
+- **Decision:** a logged-in client may edit a pair when the normalized phone of their account matches one of the pair's players.
+- **Why:** no link exists between a client account and a team player. This inherits the trunk-prefix limit recorded in the phone matching decision above.
+
+## 2026-12-01 — The playoff is defined only for eight qualifiers (programacion automatica)
+
+- **Decision:** four zones give eight qualifiers, with the reference crossings. Any other count is refused. No byes are created.
+
+## 2026-12-01 — Unscheduled matches are pending state, not errors (programacion automatica)
+
+- **Decision:** a match with no compatible time or court gets `scheduleStatus: pending`. The public schedule shows no time for it. The admin resolves it by hand.
