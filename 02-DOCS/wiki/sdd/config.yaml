@@ -1,0 +1,64 @@
+version: 1
+project:
+  root: .
+  stacks: [react, vite, typescript, node, express, mongoose]
+  package_managers: [npm]
+  monorepo: true
+  signals:
+    - root repo with three module repos: padel-proactive-backend, padel-proactive-frontend, padel-proactive-whatsapp-worker
+    - backend and worker have Dockerfile (deploy via docker on mi-server)
+    - frontend deploys to Firebase Hosting
+sdd:
+  artifact_store: 02-DOCS/wiki/sdd
+  execution_mode: interactive
+  registry_path: .rsc/skill-registry.json
+  review_budget:
+    line_budget: 400
+    file_budget: 12
+  delivery_strategy:
+    default: ask-on-risk
+testing:
+  strict_tdd: true
+  runners: [node:test]
+  commands:
+    apply:
+      - "cd padel-proactive-backend && node --test src/tests/tournament*.test.js src/tests/clientPersonalData.test.js src/tests/publicTournamentRanking.test.js"
+    verify:
+      - "cd padel-proactive-backend && npm run lint"
+      - "cd padel-proactive-frontend && npm run build"
+      - "cd padel-proactive-frontend && npx eslint src/features/publicTournaments src/App.tsx src/features/public/BookingPortalPage.tsx"
+  gaps:
+    - "backend full npm test needs a server on 127.0.0.1:3000 (integration tests); not run locally"
+    - "frontend has no test runner (no vitest/jest/playwright); verify relies on build and lint"
+    - "whatsapp-worker has node --test but is not part of this feature"
+phase_rules:
+  proposal: optional-on-ambiguity
+  specify: requires intent or proposal
+  plan: requires spec
+  tasks: requires plan and spec
+  analyze: requires spec plan tasks
+  implement: requires analyze pass, strict_tdd when testing.strict_tdd is true
+  verify: requires spec tasks evidence
+  archive: requires verify record and review/ship outcome
+models:
+  enabled: false              # opt-in master switch; false = honor session model, announce nothing
+  provider: anthropic         # which provider the tiers below resolve to
+  tiers:
+    heavy: claude-opus-5-5
+    balanced: claude-sonnet-5-5
+    light: claude-haiku-5-5
+  phases:
+    constitution: heavy
+    specify: balanced
+    clarify: balanced
+    plan: heavy
+    tasks: balanced
+    analyze: heavy
+    implement: balanced
+    verify: balanced
+    review: heavy
+    ship: light
+    debug: heavy
+    worktrees: light
+    sdd-init: light
+  overrides: {}               # per-phase tier overrides set by the user
