@@ -80,3 +80,9 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 ## 2026-12-01 — Unscheduled matches are pending state, not errors (programacion automatica)
 
 - **Decision:** a match with no compatible time or court gets `scheduleStatus: pending`. The public schedule shows no time for it. The admin resolves it by hand.
+
+## 2026-12-01 — Manual draw resolves zone ties (programacion automatica)
+
+- **Options:** (1) leave the tie flagged and block the playoff; (2) the admin orders the tied teams, stored per zone on the category; (3) break ties by registration order.
+- **Decision:** option 2. The order only breaks ties no criterion separates, and it resolves a tie only when it covers every member of the tied group. It is refused once the playoff exists.
+- **Why:** option 1 leaves a real tournament stuck. Option 3 is arbitrary and can override the rules the owner set.

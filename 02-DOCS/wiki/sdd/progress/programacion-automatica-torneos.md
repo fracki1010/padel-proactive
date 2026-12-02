@@ -26,15 +26,20 @@ Spec: [programacion-automatica-torneos](../specs/programacion-automatica-torneos
 - Frontend build: pass. ESLint on every touched frontend file: pass. The 4 `jsx-a11y` errors in `CategoryList`, `ScheduleMatchModal` and `TournamentFormModal` are preexisting debt in untouched files.
 - `rsc risk` on the change: tier 1, no human approval required.
 
+## Second pass (manual draw and database tests)
+
+- Manual draw for zone ties: admin orders tied teams per zone; server resolves ties only for full groups; refused after the playoff. 3 pure tests added (26 total).
+- Database-backed tests `src/tests/tournamentSchedule.db.test.js` (4 tests, all pass against a local MongoDB 7 on a non-production port). They skip without `TEST_MONGO_URI`.
+- Backend suite: 211 pass, 4 skipped (database tests without the variable). Frontend build pass.
+
 ## Not verified
 
-- Service and route behaviour against a real database: the backend has no in-memory database. Only the pure rules are tested.
+- Routes over HTTP: the service is tested against a real database, but the HTTP layer is not.
 - The UI was not run in a browser: the local preview is blocked by CORS on the production API, and the new endpoints are not deployed.
-- Acceptance criteria about the database (confirm turns a match pending on conflict, own-pair-only save, public schedule content) are unverified until a run against a test database or a deployed test environment.
+- The UI in a browser, on desktop and phone width.
 
 ## Decision queue
 
-- [blocking] Q1 — Manual draw for ties in a zone: no screen or endpoint exists, so an unresolved tie blocks the playoff. Decide the mechanism before the first real tournament with a tie.
 - [review-after] Q2 — Match duration 90 minutes by default (spec clarify). Confirm with the club.
 - [review-after] Q3 — Playoff only for eight qualifiers (four zones). Confirm the club never needs byes.
 - [review-after] Q4 — Public schedule layout taken from the reference PDF. The owner has not approved a screenshot.
