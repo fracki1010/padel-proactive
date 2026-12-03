@@ -13,7 +13,7 @@ status: planned
 
 > Slug: `programacion-automatica-torneos` · Status: planned · Created: 2026-12-01
 > Approval: **approved in autopilot** (owner, 2026-12-01: "si llevalo solo hasta le final")
-> Revision 2026-12-03: adds the rounds zone format (groups of four, two crossed rounds, then octavos). Awaiting owner review of this revision.
+> Revision 2026-12-03: adds the rounds zone format (groups of four, two crossed rounds, then octavos). Approved by the owner on 2026-12-03.
 > Inherits: [constitution](../constitution.md) · Respects: [decisions log](../decisions.md)
 > Reference: the club's 3ra Categoría bracket for "Torneo Diciembre 2026 - Armando Lio & Uco Padel Indoor" (PDF, zones A to D, quarterfinals, semifinals, final, times such as "Miércoles 2 - 16:00hs - C1 UP").
 
