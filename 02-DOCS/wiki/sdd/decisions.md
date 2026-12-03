@@ -93,3 +93,8 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 - **Decision:** option 2. Each player's account stores its own unavailable blocks. The free time of a player is the club's day window (the span of its active time slots) minus those blocks. A pair plays in the intersection of its two players' free time. A pair where a player has not saved anything is not scheduled: the match stays pending.
 - **Why:** the owner asked for each player to enter the times they do not work, and the partner may not share the account. Storing blocks keeps the window a server rule: changing club hours changes the free time without rewriting what the players entered.
 - **Consequence:** records saved before this change have no player and are ignored. The test pair must enter its blocks again.
+
+## 2026-12-02 — The club day runs to midnight when a slot crosses it (programacion automatica)
+
+- **Decision:** a slot that ends at or before its start runs past midnight, so the club day window ends at 24:00. Tournament matches still never cross midnight.
+- **Why:** the club's real slots run to 00:30. Ending the window at 23:00 dropped the evening part of the day from the schedule.
