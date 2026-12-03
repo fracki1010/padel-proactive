@@ -86,3 +86,15 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 - **Options:** (1) leave the tie flagged and block the playoff; (2) the admin orders the tied teams, stored per zone on the category; (3) break ties by registration order.
 - **Decision:** option 2. The order only breaks ties no criterion separates, and it resolves a tie only when it covers every member of the tied group. It is refused once the playoff exists.
 - **Why:** option 1 leaves a real tournament stuck. Option 3 is arbitrary and can override the rules the owner set.
+
+## 2026-12-02 — Availability is entered per player as unavailable blocks (programacion automatica)
+
+- **Options:** (1) one pair-level record of free ranges, loaded by one account; (2) per-player records, each player marks the times they do not work; (3) keep free ranges per player.
+- **Decision:** option 2. Each player's account stores its own unavailable blocks. The free time of a player is the club's day window (the span of its active time slots) minus those blocks. A pair plays in the intersection of its two players' free time. A pair where a player has not saved anything is not scheduled: the match stays pending.
+- **Why:** the owner asked for each player to enter the times they do not work, and the partner may not share the account. Storing blocks keeps the window a server rule: changing club hours changes the free time without rewriting what the players entered.
+- **Consequence:** records saved before this change have no player and are ignored. The test pair must enter its blocks again.
+
+## 2026-12-02 — The club day runs to midnight when a slot crosses it (programacion automatica)
+
+- **Decision:** a slot that ends at or before its start runs past midnight, so the club day window ends at 24:00. Tournament matches still never cross midnight.
+- **Why:** the club's real slots run to 00:30. Ending the window at 23:00 dropped the evening part of the day from the schedule.
