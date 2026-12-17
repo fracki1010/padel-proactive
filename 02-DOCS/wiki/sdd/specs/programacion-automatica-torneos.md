@@ -98,6 +98,8 @@ Real users come from the constitution and the club's existing client base; no pe
   - A player who is not in the pair, or an unknown pair: sees a generic "no tenés permiso para editar esta pareja" message. The message does not reveal whether the pair exists.
   - A confirmation that conflicts with a booking made after the proposal: the confirmation is refused and the match returns to pending with a notice to the admin. Existing bookings are never changed.
 
+- **Shared courts across categories (decided by the owner, 2026-12-17):** all categories of one tournament share its courts. The proposal runs over every category at once, so a court and a pair's free time are checked against matches from every category of that tournament, not one category at a time. A pair that appears in two categories is never proposed two matches at the same time.
+
 ## Acceptance criteria
 - Given a tournament with twelve pairs and four zones of three, When the admin triggers the zone phase, Then each zone holds three pairs and every pair plays two zone matches, once against each other pair in its zone.
 - Given two zone matches with standings tied on wins, When the standings are shown, Then the pair with the larger set difference is listed first, and a remaining tie is flagged for a manual admin draw.
@@ -113,6 +115,9 @@ Real users come from the constitution and the club's existing client base; no pe
 - Given a visitor on the public tournament page, When they open the schedule, Then they see every confirmed match in date and time order, showing its phase, pairs, court and time, and pending matches are not shown with a time.
 - Given a single-elimination tournament created before this change, When it is opened in the admin area, Then its bracket and manual scheduling work as before.
 
+- Given two categories in the same tournament that both need the only court free at 18:00, When the admin triggers the proposal for all categories, Then only one of the two matches takes that court at 18:00 and the other is proposed at another compatible time or marked pending.
+- Given one player who is registered as a pair in two categories of the same tournament, When the proposal runs, Then no two of that player's matches are proposed at overlapping times.
+
 ## Points to clarify
 - **suposición tomada** — One match lasts 90 minutes by default; the admin can set another duration per tournament. *Base:* the reference shows start times only, and 90 minutes is the usual padel slot. *Riesgo:* a wrong default shortens or lengthens every proposed slot, so the admin must check it before the proposal. Resolved in clarify (autopilot). review-after.
 - **suposición tomada** — The playoff needs exactly 8 qualifiers. If the zone format gives another number, the admin is refused the playoff until the zone format is changed; no byes are created. *Base:* the reference uses 8 qualifiers and the crossing pattern needs them. *Riesgo:* a club may expect byes in some formats, which this does not provide. Resolved in clarify (autopilot). review-after.
@@ -126,3 +131,4 @@ Real users come from the constitution and the club's existing client base; no pe
 - **decisión diferida** — Sending the proposed or confirmed times to players by message. Out of this cycle on purpose; the public schedule is the first channel.
 - **decisión diferida** — Automatic rescheduling after confirmation. Out of this cycle on purpose.
 - **área no formulable** — Rules for rest between matches of the same pair across days, once the club has played several tournaments with this feature. Not sharp enough to phrase yet.
+- **suposición tomada** — One player in two categories is identified by the same key used for the circuit ranking (user id, or name plus phone). *Base:* the ranking already uses this key. *Riesgo:* a player registered under two different names is not detected as the same person. review-after.
