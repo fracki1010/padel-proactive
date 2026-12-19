@@ -98,3 +98,26 @@ Append-only. Each entry: date, options considered, the decision, and the reason.
 
 - **Decision:** a slot that ends at or before its start runs past midnight, so the club day window ends at 24:00. Tournament matches still never cross midnight.
 - **Why:** the club's real slots run to 00:30. Ending the window at 23:00 dropped the evening part of the day from the schedule.
+
+## 2026-12-18 — Eight zones of two pairs: the winner of a zone plays the loser of the opposite zone (programacion automatica)
+
+- **Decision:** a format with eight zones of two pairs. Each zone plays one match. The two pairs of every zone go to octavos (sixteen pairs). Zone A meets zone E, B meets F, C meets G and D meets H, in both directions: first of one zone against second of the other.
+- **Why:** the owner asked for it. It gives sixteen playoff pairs, so it extends the 2026-12-01 rule of eight qualifiers to this format only.
+- **Consequence:** the four-zone rule above still applies to four zones. The spec and the zone-count validation do not yet cover this format; see the open conflict below.
+
+## 2026-12-19 — The format recommendation is one drawer, computed on open (programacion automatica)
+
+- **Decision:** the format drawer computes the options when it opens, with no extra click. It shows the recommended format first and the other options below, each with its explanation, matchdays and phases. "Recalcular" applies a new minutes-per-day value.
+- **Why:** the owner wanted the recommendation to be the first thing read, not an action to trigger.
+
+## 2026-12-19 — A format must fit the tournament days exactly (programacion automatica)
+
+- **Decision:** the format planner counts the tournament days inclusively (24 to 27 December is four days). An option is recommended only when its matchdays fit that count exactly. Zone formats for sixteen pairs need at least five days, so a four-day tournament gets only the direct bracket.
+- **Why:** the planner was built on this rule before today; this entry records it so the owner can change the count of days if the tournament dates change.
+
+## OPEN CONFLICT 2026-12-19 — Pairs with no entered availability: pending (spec) or free (code)
+
+- **Status:** pending the owner's decision. Not yet decided.
+- **Recorded rule:** the 2026-12-02 entry above says a pair where a player has not saved anything is not scheduled, and the match stays pending.
+- **Code today:** `tournamentSchedule.service.js` calls `pairFreeRanges` with `missingAsFree: true`. A player with nothing saved counts as free all club day, and the match is marked as unverified.
+- **To decide:** keep the code (free all day, flagged) and record it as a new decision, or revert to pending as the spec says.
